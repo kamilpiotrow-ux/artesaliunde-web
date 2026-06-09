@@ -106,6 +106,15 @@ footer a{font-size:11px;color:var(--accent);text-decoration:none}
   .stat-row{gap:2rem}
   .contact-grid{gap:2rem}
 }
+.mq-wrap{overflow:hidden;width:100%;cursor:default}
+.mq-wrap:hover .mq-track{animation-play-state:paused}
+.mq-track{display:flex;align-items:center;width:max-content;animation:mq 18s linear infinite;gap:0}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mq-item{display:inline-flex;align-items:baseline;gap:.6rem;padding:.6rem 2rem;text-decoration:none;transition:opacity .2s;white-space:nowrap}
+.mq-item:hover{opacity:.7}
+.mq-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--text);letter-spacing:.02em}
+.mq-cat{font-size:10px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.mq-sep{color:var(--border);font-size:1.2rem;padding:0 .5rem;user-select:none}
 </style>
 </head>
 <body>
@@ -237,6 +246,54 @@ footer a{font-size:11px;color:var(--accent);text-decoration:none}
       <div class="c-item"><small>E-mail</small><a href="mailto:contact@artesaliunde.com">contact@artesaliunde.com</a></div>
       <div class="c-item"><small>Telefon</small><a href="tel:+48666130404">+48 666 130 404</a></div>
       <div class="c-item"><small>Zasięg</small><span style="font-size:13px;line-height:1.7;color:var(--muted)">Zielona Góra (lokalnie)<br>Polska (hybrydowo)<br>Reszta świata (zdalnie)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="brands" style="position:relative;z-index:1;border-top:1px solid var(--border);padding:3.5rem 0">
+  <p style="text-align:center;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem">Artes Aliunde Brands</p>
+  <div class="mq-wrap">
+    <div class="mq-track">
+      <a href="https://motoskan.pl" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">MotoSkan</span><span class="mq-cat">Web Tools</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="https://linktr.ee/kaelpercev" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">Kael Percev</span><span class="mq-cat">Music</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="https://www.etsy.com/shop/Extraneum" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">Extraneum</span><span class="mq-cat">E-commerce</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="https://www.youtube.com/@FuturaVaga" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">Futura Vaga</span><span class="mq-cat">Documentary Series</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="http://alignmentinitiative.world/" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">Alignment Initiative</span><span class="mq-cat">AI Safety Movement</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="https://motoskan.pl" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">MotoSkan</span><span class="mq-cat">Web Tools</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="https://linktr.ee/kaelpercev" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">Kael Percev</span><span class="mq-cat">Music</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="https://www.etsy.com/shop/Extraneum" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">Extraneum</span><span class="mq-cat">E-commerce</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="https://www.youtube.com/@FuturaVaga" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">Futura Vaga</span><span class="mq-cat">Documentary Series</span>
+      </a>
+      <span class="mq-sep">·</span>
+      <a href="http://alignmentinitiative.world/" target="_blank" rel="noopener" class="mq-item">
+        <span class="mq-name">Alignment Initiative</span><span class="mq-cat">AI Safety Movement</span>
+      </a>
+      <span class="mq-sep">·</span>
     </div>
   </div>
 </section>
