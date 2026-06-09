@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artes Aliunde — Automatyzacje i rozwiązania AI dla firm</title>
+<meta name="description" content="Wdrażamy asystentów głosowych i automatyzacje AI dla małych i średnich firm. Zielona Góra i cała Polska.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080a0d;
+  --bg2:#0d1018;
+  --accent:#1D9E75;
+  --accent-faint:rgba(29,158,117,0.08);
+  --text:#edeae3;
+  --muted:#5a6270;
+  --border:rgba(255,255,255,0.07);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6}
+
+#canvas-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 5rem;
+  background:rgba(8,10,13,0.75);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.nav-brand span{color:var(--accent)}
+.nav-cta{font-size:11px;font-weight:400;letter-spacing:0.12em;color:var(--accent);border:1px solid rgba(29,158,117,0.5);padding:.5rem 1.6rem;text-decoration:none;transition:all .25s}
+.nav-cta:hover{background:var(--accent);color:#080a0d;border-color:var(--accent)}
+
+section{position:relative;z-index:1}
+
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:9rem 5rem 5rem;max-width:1100px;margin:0 auto;
+}
+.eyebrow{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem}
+.eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--accent)}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,5.5vw,5rem);
+  font-weight:300;line-height:1.08;
+  margin-bottom:1.75rem;max-width:680px;
+  letter-spacing:-.01em;
+}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:15px;font-weight:300;color:var(--muted);max-width:440px;line-height:1.8;margin-bottom:3rem}
+.ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-p{background:var(--accent);color:#080a0d;padding:.85rem 2.2rem;font-size:12px;font-weight:500;letter-spacing:.1em;text-decoration:none;transition:opacity .2s}
+.btn-p:hover{opacity:.82}
+.btn-g{border:1px solid var(--border);color:var(--muted);padding:.85rem 2.2rem;font-size:12px;font-weight:300;letter-spacing:.1em;text-decoration:none;transition:all .2s}
+.btn-g:hover{border-color:var(--accent);color:var(--accent)}
+
+.stat-row{display:flex;gap:3rem;margin-top:4rem;flex-wrap:wrap}
+.stat-item small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.stat-item span{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text)}
+
+.services{padding:6rem 5rem;max-width:1100px;margin:0 auto}
+.sec-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;margin-bottom:3rem;max-width:460px;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1px;background:var(--border)}
+.card{background:var(--bg);padding:2rem;transition:background .3s}
+.card:hover{background:var(--accent-faint)}
+.card-icon{margin-bottom:1.5rem}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;margin-bottom:.7rem}
+.card p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.75}
+
+.showcase{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6rem 5rem}
+.showcase-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.showcase h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:300;margin-bottom:1.5rem;line-height:1.2}
+.showcase p{font-size:14px;font-weight:300;color:var(--muted);line-height:1.85;margin-bottom:.85rem}
+.demo-box{border:1px solid var(--border);background:rgba(29,158,117,0.04)}
+.demo-header{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem}
+.demo-header span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.demo-step{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border)}
+.demo-step:last-child{border-bottom:none}
+.step-num{font-size:10px;color:var(--accent);font-weight:500;letter-spacing:.1em;margin-top:.15rem;min-width:20px}
+.step-text{font-size:12px;font-weight:300;color:var(--text);line-height:1.6}
+.step-text small{display:block;color:var(--muted);font-size:11px;margin-top:.2rem}
+
+.contact-sec{padding:7rem 5rem;max-width:1100px;margin:0 auto;text-align:center}
+.contact-sec h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;margin-bottom:1rem}
+.contact-sec .lead{color:var(--muted);font-size:15px;margin-bottom:3.5rem}
+.contact-grid{display:flex;justify-content:center;gap:4rem;flex-wrap:wrap}
+.c-item small{display:block;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.c-item a,.c-item span{font-size:14px;color:var(--text);text-decoration:none;transition:color .2s}
+.c-item a:hover{color:var(--accent)}
+
+footer{border-top:1px solid var(--border);padding:1.8rem 5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer p{font-size:11px;color:var(--muted)}
+footer a{font-size:11px;color:var(--accent);text-decoration:none}
+
+@media(max-width:768px){
+  nav,.hero,.services,.showcase,.contact-sec,footer{padding-left:1.5rem;padding-right:1.5rem}
+  .showcase-inner{grid-template-columns:1fr;gap:2.5rem}
+  .ctas{flex-direction:column}
+  .stat-row{gap:2rem}
+  .contact-grid{gap:2rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<nav>
+  <a href="#" class="nav-brand">Artes <span>Aliunde</span> <span style="color:var(--muted);font-weight:300">by Kamil Piotrowski</span></a>
+  <a href="#kontakt" class="nav-cta">Kontakt</a>
+</nav>
+
+<section>
+  <div class="hero">
+    <p class="eyebrow">Zielona Góra (lokalnie) · Polska (hybrydowo) · Reszta świata (zdalnie)</p>
+    <h1>Inteligentne rozwiązania <em>AI</em><br>dla Twojej firmy</h1>
+    <p class="hero-sub">Wdrażamy asystentów głosowych i automatyzacje które pracują za Ciebie — bez utraty klientów, bez ręcznego przepisywania, bez tygodni wdrożenia.</p>
+    <div class="ctas">
+      <a href="#kontakt" class="btn-p">Umów rozmowę</a>
+      <a href="#uslugi" class="btn-g">Zobacz usługi</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat-item"><small>Czas wdrożenia</small><span>Kilka godzin</span></div>
+      <div class="stat-item"><small>Obsługiwane języki</small><span>PL · EN</span></div>
+      <div class="stat-item"><small>Live showcase</small><span>Dostępny</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="uslugi">
+  <div class="services">
+    <p class="sec-label">Usługi</p>
+    <h2 class="sec-title">Co mogę zrobić dla Twojego biznesu</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1D9E75" stroke-width="1.2">
+            <circle cx="16" cy="16" r="13"/>
+            <path d="M10 16 Q16 8 22 16 Q16 24 10 16" fill="none"/>
+            <circle cx="16" cy="16" r="2" fill="#1D9E75"/>
+          </svg>
+        </div>
+        <h3>Asystent głosowy AI</h3>
+        <p>Automatyczne odbieranie telefonów, zbieranie danych od klientów i natychmiastowe powiadomienie mailowe — zero nieodebranych połączeń.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1D9E75" stroke-width="1.2">
+            <rect x="3" y="7" width="26" height="18" rx="1"/>
+            <path d="M10 16h12M10 12h7M10 20h9"/>
+            <circle cx="25" cy="12" r="2" fill="#1D9E75"/>
+          </svg>
+        </div>
+        <h3>Automatyzacje procesów</h3>
+        <p>Eliminujemy powtarzalne zadania — przesyłanie danych, powiadomienia, raporty, follow-upy. Twój zespół skupia się na tym co ważne.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1D9E75" stroke-width="1.2">
+            <circle cx="6" cy="16" r="4"/>
+            <circle cx="26" cy="7" r="4"/>
+            <circle cx="26" cy="25" r="4"/>
+            <line x1="10" y1="14.2" x2="22" y2="8.8"/>
+            <line x1="10" y1="17.8" x2="22" y2="23.2"/>
+          </svg>
+        </div>
+        <h3>Integracje systemów</h3>
+        <p>Łączymy narzędzia których używasz — CRM, e-mail, kalendarze, formularze — w jeden sprawny przepływ bez ręcznego kopiowania.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="showcase">
+    <div class="showcase-inner">
+      <div>
+        <p class="sec-label">Live showcase</p>
+        <h2>Asystent głosowy w salonie groomerskim — działa dziś</h2>
+        <p>Pierwsze wdrożenie: salon groomerski w Zielonej Górze. Asystent AI odbiera telefony, zbiera dane o psie i usłudze, właścicielka dostaje gotową notatkę mailem.</p>
+        <p>Zero nieodebranych połączeń. Zero ręcznego przepisywania. Oddzwania tylko po to, żeby potwierdzić termin — kiedy chce i kiedy może.</p>
+        <p style="color:var(--accent);font-size:13px;margin-top:1.5rem">→ Chcesz zobaczyć jak to działa? Zadzwoń i posłuchaj.</p>
+      </div>
+      <div>
+        <div class="demo-box">
+          <div class="demo-header">
+            <div class="live-dot"></div>
+            <span>Live · Salon groomerski · Zielona Góra</span>
+          </div>
+          <div class="demo-step">
+            <span class="step-num">01</span>
+            <div class="step-text">
+              Klient dzwoni na numer salonu
+              <small>Przekierowanie warunkowe — Patrycja może odebrać sama</small>
+            </div>
+          </div>
+          <div class="demo-step">
+            <span class="step-num">02</span>
+            <div class="step-text">
+              Asystent AI prowadzi rozmowę naturalnym, płynnym tonem
+              <small>Nie podąża za sztywnym schematem — analizuje rozmowę w czasie rzeczywistym, rozumie nieoczekiwane odpowiedzi, dopytuje inteligentnie. Prawdziwa AI głosowa, nie chatbot.</small>
+            </div>
+          </div>
+          <div class="demo-step">
+            <span class="step-num">03</span>
+            <div class="step-text">
+              Notatka mailowa wysyłana automatycznie
+              <small>Gotowa do odczytania, bez przepisywania</small>
+            </div>
+          </div>
+          <div class="demo-step">
+            <span class="step-num">04</span>
+            <div class="step-text">
+              Właścicielka oddzwania i potwierdza termin
+              <small>Terminarz w 100% pod jej kontrolą</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="contact-sec">
+    <p class="sec-label">Kontakt</p>
+    <h2>Porozmawiajmy o Twoim biznesie</h2>
+    <p class="lead">Wdrożenie zajmuje zazwyczaj od kilku godzin do 2–3 dni, zależnie od złożoności — nie tygodni. Napisz lub zadzwoń.</p>
+    <div class="contact-grid">
+      <div class="c-item"><small>E-mail</small><a href="mailto:contact@artesaliunde.com">contact@artesaliunde.com</a></div>
+      <div class="c-item"><small>Telefon</small><a href="tel:+48666130404">+48 666 130 404</a></div>
+      <div class="c-item"><small>Zasięg</small><span style="font-size:13px;line-height:1.7;color:var(--muted)">Zielona Góra (lokalnie)<br>Polska (hybrydowo)<br>Reszta świata (zdalnie)</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Artes Aliunde by Kamil Piotrowski · NIP: PL 9241863612</p>
+  <a href="mailto:contact@artesaliunde.com">contact@artesaliunde.com</a>
+</footer>
+
+<script>
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H, pts;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function Pt() {
+  this.x = Math.random() * W;
+  this.y = Math.random() * H;
+  this.vx = (Math.random() - .5) * .35;
+  this.vy = (Math.random() - .5) * .35;
+  this.r = Math.random() * 1.2 + .4;
+}
+
+function init() {
+  resize();
+  pts = Array.from({length: 75}, () => new Pt());
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(29,158,117,.55)';
+    ctx.fill();
+    for (let j = i + 1; j < pts.length; j++) {
+      const q = pts[j];
+      const dx = p.x - q.x, dy = p.y - q.y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 130) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(29,158,117,${.12*(1-d/130)})`;
+        ctx.lineWidth = .5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize', init);
+init(); draw();
+</script>
+</body>
+</html>
