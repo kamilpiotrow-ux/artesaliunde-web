@@ -3,6 +3,47 @@
   const $=selector=>document.querySelector(selector);
   const all=selector=>Array.from(document.querySelectorAll(selector));
   const films=all('.rush video');
+  // Static hosting sends these short videos as full files. Turn a requested
+  // clip into a seekable media source, keeping both original formats as fallback.
+  function enableClipSeeking(film){
+    const sources=all('#'+film.id+' source[src]');
+    const preferred=sources.find(item=>film.canPlayType(item.type));
+    if(!preferred||location.protocol==='file:'||!window.fetch||!URL.createObjectURL)return;
+    let pending,queued=false;
+    async function prepare(play){
+      if(queued||!film.paused||film.readyState||film.hasAttribute('src'))return;
+      if(!pending)pending=fetch(preferred.src).then(r=>r.ok?r.blob():null).catch(()=>null);
+      // A button may start playback before the clip has loaded. Keep play()
+      // in that gesture and add the sources when ready, even if fetch failed.
+      if(play){
+        queued=true;
+        sources.forEach(source=>source.remove());
+        film.load();
+      }
+      const blob=await pending;
+      if(!play&&(queued||!blob||!film.paused||film.readyState))return;
+      queued=true;
+      if(blob?.size){
+        const local=preferred.cloneNode(false);
+        local.src=URL.createObjectURL(blob);
+        film.prepend(local);
+      }
+      if(play)film.append(...sources);
+      else film.load();
+    }
+    // Warm up the visible player for clicks on the browser's own controls.
+    if('IntersectionObserver' in window&&!navigator.connection?.saveData){
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(item=>item.isIntersecting)){
+          observer.disconnect();
+          prepare(false);
+        }
+      });
+      observer.observe(film);
+    }
+    return ()=>prepare(true);
+  }
+  const prepareClip=films.map(enableClipSeeking);
   const reel=createReel('../../assets/sound/haul-reel.js');
   createSoundscape('../../',films,reel);
   const yard=$('.shipyard'),toggle=$('.signal span');
@@ -49,6 +90,7 @@
       picks[i].setAttribute('aria-pressed',String(i===n));
     });
     if(focus)video.focus({preventScroll:true});
+    prepareClip[n]?.();
     if(video.ended)video.currentTime=0;
     video.play().catch(err=>{
       if(selected===n&&err.name!=='AbortError')status.textContent='Use the play button on the video to start the clip.';
