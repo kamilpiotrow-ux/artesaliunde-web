@@ -4,10 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#04090c">
-  <meta name="description" content="Artes Aliunde is Kamil’s independent creative studio. Explore the games of GameLab, music by Kael Percev, design and experiments.">
+  <meta name="description" content="Artes Aliunde is Kamil Piotrowski’s independent studio. Discover Haul Us Home and other indie games, music by Kael Percev and T-shirts from Extraneum.">
   <meta name="referrer" content="no-referrer">
-  <title>Artes Aliunde · Art from elsewhere.</title>
-  <link rel="icon" href="assets/media/aa.svg" type="image/svg+xml">
+  <title>Artes Aliunde — Indie Games, Music &amp; Design</title>
+  <link rel="canonical" href="https://artesaliunde.com/">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Artes Aliunde",
+    "url": "https://artesaliunde.com/",
+    "inLanguage": "en",
+    "description": "Artes Aliunde is Kamil Piotrowski’s independent studio. Discover Haul Us Home and other indie games, music by Kael Percev and T-shirts from Extraneum.",
+    "creator": {
+      "@type": "Person",
+      "name": "Kamil Piotrowski"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="assets/styles/base.css">
   <link rel="stylesheet" href="assets/styles/posters.css">
   <link rel="stylesheet" href="assets/styles/landing.css">
@@ -38,7 +55,7 @@
       <a href="#about" data-ink>About</a>
       <a href="#contact" data-ink>Contact</a>
     </nav>
-    <div class="preferences">
+    <div class="preferences" data-nosnippet>
       <div class="music-controls" data-ink>
         <button class="sound" type="button" aria-label="Music · Aliunde (Almost Still)" title="Play Aliunde (Almost Still)" aria-pressed="false" data-awaiting>
           <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -65,7 +82,7 @@
       <section id="stage" class="stage" aria-label="Artes Aliunde, an interactive introduction">
         <h1 class="sr">Artes Aliunde</h1>
         <canvas class="aa-dust" role="img" aria-label="The Field. Two letter As float in a stream of gold and green particles. Move to stir, drag to turn, or tap to send a wave. Scroll to reveal Artes Aliunde."></canvas>
-        <span class="sound-hint" aria-hidden="true"><i></i>click for sound</span>
+        <span class="sound-hint" aria-hidden="true" data-nosnippet><i></i>click for sound</span>
         <div class="name-sub" aria-hidden="true"><i></i>Art from elsewhere<i></i></div>
         <div class="gallery" id="projects" aria-label="Six selected projects" inert>
           <div class="prints" aria-label="Project orbit"></div>
@@ -85,7 +102,7 @@
             <a class="about-next text-link" href="#about">About the studio <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-        <div class="foot-hud">
+        <div class="foot-hud" data-nosnippet>
           <div class="left-foot">
             <span class="motto" data-ink>Art from elsewhere.</span>
             <button type="button" class="aa-motion" data-ink aria-label="Pause motion" title="Pause motion (P)" aria-keyshortcuts="P">
