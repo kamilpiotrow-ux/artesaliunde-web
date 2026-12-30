@@ -112,6 +112,13 @@
 .about-next:hover .icon{translate:0 3px}
 .orbit-readout{font-size:14px}
 .paper{position:relative;isolation:isolate;overflow:hidden;overflow-anchor:none;background:var(--paper);color:var(--ink)}
+/* In very tall, narrow windows keep the Field in the first screenful.
+   The studio text occupies the space below it as the reel moves. */
+@media(max-aspect-ratio:1/3){
+  main{--field-height:240vw}
+  .stage{max-height:var(--field-height)}
+  .paper{position:sticky;bottom:0;height:calc(100dvh - var(--field-height));overflow:visible}
+}
 .paper::before{content:'';position:absolute;top:0;left:7%;right:7%;background:var(--line);height:1px}
 .about,.archive,.contact{padding-block:clamp(86px,9vw,162px);scroll-margin-top:calc(var(--bar)*.45)}
 .about-layout{display:grid;grid-template-columns:1.02fr 1fr;gap:7%;margin-top:42px}

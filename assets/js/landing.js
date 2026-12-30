@@ -21,7 +21,15 @@
     '<a class="print" draggable="false" href="'+href(p)+'" data-print="'+i+'" aria-label="'+p.name+'">'+
     '<span class="print-face">'+artwork(p)+'<span aria-hidden="true" class="print-name">'+p.name+'</span></span></a>').join('');
   const prints=all('.print');
-  const getTop=el=>el.getBoundingClientRect().top+window.scrollY;
+  function getTop(el){
+    const y=el.getBoundingClientRect().top+window.scrollY;
+    // A sticky sheet is visible before the reel ends. Jump to its normal flow position.
+    const sheet=el.closest('.paper');
+    if(sheet && getComputedStyle(sheet).position==='sticky'){
+      return y+reel.getBoundingClientRect().bottom-sheet.getBoundingClientRect().top;
+    }
+    return y;
+  }
   let active=-1,phase=0,spin=0,bob=0,lastScroll=0,first=true;
   let metrics=null,section='',lockedSlot=null;
   let restSpin=null;
@@ -61,7 +69,7 @@
     stage.classList.toggle('at-origin',y<metrics.unit*.075);
     root.toggleAttribute('data-page',y>metrics.end+5);
     const anchor=(y+window.innerHeight>=document.documentElement.scrollHeight-4 ||
-      $('#contact').getBoundingClientRect().top<window.innerHeight*.44)?'#contact':
+      $('#contact').getBoundingClientRect().top<Math.min(metrics.h,window.innerHeight)*.44)?'#contact':
       y>metrics.end+metrics.h*.56?'#about':y>metrics.unit*2.08?'#projects':'';
     if(anchor!==section){
       section=anchor;
