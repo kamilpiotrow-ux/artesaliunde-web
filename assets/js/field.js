@@ -129,7 +129,13 @@ function projectCloud(cloud, state, dt) {
   const scene=state.scene;
   const {letters,arrive,leave,zoom,ratio,ring,turn,rx,ry,skew,bendY,raise}=scene;
   const n=letters>.0001?cloud.n:baseCount;
-  const {time:t,scale:s,width,height,yaw,pitch,brush:b,waves,quality}=state;
+  const {time:t,scale:s,width,height,lean,brush:b,waves,quality}=state;
+  // Rotate the volume before perspective and touch projection. Fade back
+  // to the original camera as the particles start spelling the studio name.
+  const gain=lean?(1-letters)*(1-leave):0;
+  const turnX=gain?lean.pitch*gain:0,turnY=gain?lean.yaw*gain:0;
+  const yaw=state.yaw+turnY,pitch=state.pitch+turnX;
+  const roll=gain?lean.roll*gain:0, cr=Math.cos(roll),sr=Math.sin(roll);
   const tilt=scene.coreShift/s;
   const ellipseX=rx/s,ellipseY=ry/s;
   const strandEnd=Math.max(940,Math.min(2300,cloud.span+234));
@@ -149,7 +155,7 @@ function projectCloud(cloud, state, dt) {
   const {exp,sqrt,min,max}=Math;
   const sin=waveSin, cos=waveCos;
   const cy=cos(yaw), sy=sin(yaw), cp=cos(pitch), sp=sin(pitch);
-  const startX=state.panX*zoom, startY=state.panY*zoom;
+  const startX=(state.panX-82*turnY)*zoom, startY=(state.panY+74*turnX)*zoom;
   const a=state.amplitude, freePhase=sin(.44*t),rise=sin(t*.72);
   const scaleFactor=clamp(Math.pow(s,.58)*Math.pow(quality,-.30),.57,1.78);
   const rad=b.radius, radius2=rad*rad;
@@ -293,7 +299,8 @@ function projectCloud(cloud, state, dt) {
     const xx=cy*x+sy*z, zz=cy*z-sy*x;
     const yy=cp*y-sp*zz, depth=cp*zz+sp*y;
     const perspective=2370/max(800,2370-depth);
-    let X=xx*perspective+startX, Y=yy*perspective+startY+tilt-raise*(1-ringSeat)/s;
+    let X=(cr*xx-sr*yy)*perspective+startX;
+    let Y=(sr*xx+cr*yy)*perspective+startY+tilt-raise*(1-ringSeat)/s;
     if(Math.abs(X)>viewX+220 || Math.abs(Y)>viewY+220)continue;
     let interaction=0;
     if(motion) {

@@ -32,6 +32,7 @@
   <script defer src="assets/js/glyphs.js"></script>
   <script defer src="assets/js/lettering.js"></script>
   <script defer src="assets/js/field.js"></script>
+  <script defer src="assets/js/tilt.js"></script>
   <script defer src="assets/js/motion.js"></script>
   <script defer src="assets/js/catalogue.js"></script>
   <script defer src="assets/js/audio.js"></script>
@@ -116,7 +117,15 @@
                 <path class="aa-contract" d="M8 3v5H3m14 0h-5V3m0 14v-5h5M3 12h5v5"/>
               </svg>
             </button>
+            <button type="button" class="aa-tilt" aria-label="Tilt to move the monogram" aria-pressed="false" data-ink hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <g transform="rotate(19 12 12)"><rect x="7" y="3" width="10" height="18" rx="2.1"/><path d="M11 18.2h2"/></g>
+                <path d="M2.4 11a9.9 9.9 0 0 1 4.9-7.5M21.6 13a9.9 9.9 0 0 1-4.9 7.5"/>
+              </svg>
+              <span>Tilt</span>
+            </button>
           </div>
+          <span class="tilt-status" role="status" aria-atomic="true"></span>
           <a class="scroll-invite text-link" data-ink href="#name"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg><span>Scroll to unfold</span></a>
           <a class="quick-link text-link" data-ink href="gamelab/haul-us-home/"><span class="tug" aria-hidden="true"></span><span>Haul Us Home</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         </div>

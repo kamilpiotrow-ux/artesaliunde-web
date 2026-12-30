@@ -46,6 +46,15 @@
 .foot-hud a,.foot-hud button{pointer-events:all}
 .left-foot button{display:inline-grid;place-items:center;width:34px;height:44px;color:var(--soft)}
 .left-foot button:hover{color:var(--focus)}
+.left-foot .aa-tilt{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:68px;min-width:60px;font-size:13px;white-space:nowrap;line-height:1}
+.aa-tilt[data-tilt=ask]{color:var(--accent)}
+.aa-tilt[aria-pressed=true] svg{color:var(--focus)}
+.aa-tilt[data-tilt=off] svg{opacity:.6}
+.tilt-status:not(:empty){
+ position:absolute;bottom:84px;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;
+ font:430 14px/1.35 var(--sans);padding:9px 14px;color:var(--ink);background:var(--panel);
+ text-align:center;border:1px solid var(--line);border-radius:8px;
+}
 .aa-play,.aa-contract,[data-paused=true] .aa-pause,[data-gallery] .aa-expand{display:none}
 [data-paused=true] .aa-play,[data-gallery] .aa-contract{display:block}
 .scroll-invite{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;gap:9px;color:var(--soft)}
@@ -61,7 +70,7 @@
 }
 .name-sub i{height:1px;width:clamp(28px,5vw,75px);background:linear-gradient(to right,transparent,currentColor);opacity:.52}
 .name-sub i:last-child{transform:rotate(180deg)}
-[data-gallery] :is(.mast,.motto,.aa-motion,.quick-link,.scroll-invite,.name-sub){visibility:hidden}
+[data-gallery] :is(.mast,.motto,.aa-motion,.aa-tilt,.tilt-status,.quick-link,.scroll-invite,.name-sub){visibility:hidden}
 [data-gallery] .aa-full{opacity:.42}
 [data-gallery] .aa-full:is(:focus-visible,:hover){opacity:1}
 [data-scene="orbit"] .foot-hud,[data-scene="about"] .foot-hud{visibility:hidden}
@@ -254,6 +263,9 @@ html:has(dialog[open]){overflow:hidden}
   .index-links{gap:14px}
   .index-links a{font-size:14px}
 }
+@media(min-width:701px) and (max-width:810px) and (min-height:551px){
+  .left-foot:has(.aa-tilt:not([hidden])) .motto{position:absolute;bottom:46px;left:0}
+}
 @media(max-width:700px){
   .foot-hud{align-items:flex-end}
   .left-foot{position:relative}
@@ -300,6 +312,7 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:380px){
   .motto{font-size:18px}
+  .left-foot .aa-tilt{width:63px;font-size:12px;gap:4px}
   .scroll-invite{font-size:11px}
   .focus-line{font-size:12px}
   .project-focus h2{font-size:25px}

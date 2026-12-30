@@ -7,6 +7,7 @@ function mountField(root,timeline) {
     renderer=canvasRenderer(canvas);
   }
   const sky=pick('.aa-sky'), motion=pick('.aa-motion'), fullscreen=pick('.aa-full');
+  const tilt=typeof createFieldTilt==='function'?createFieldTilt(root):null;
   const labels=[...root.querySelectorAll('[data-ink]')];
   const themeColor=document.querySelector('meta[name=theme-color]');
   let edges=[],gallery=false,nativeActive=false,blocked=false;
@@ -15,7 +16,7 @@ function mountField(root,timeline) {
   let visible=true, frame=0, lastTime=0, cloud=null, lastWidth=0, lastHeight=0, forceDraw=true;
   const b={x:-4000,y:-4000,vx:0,vy:0,radius:118,power:0,spin:0};
   const state={time:1.04, width:1, height:1, dpr:1, night:night?1:0, yaw:0,pitch:0,
-    panX:0,panY:0,amplitude:1,wind:0,waves:[],quality:1,scale:1,brush:b};
+    panX:0,panY:0,lean:tilt?.pose,amplitude:1,wind:0,waves:[],quality:1,scale:1,brush:b};
   const pointer={x:0,y:0,aimX:0,aimY:0,inside:false,drag:null,pressedX:0,pressedY:0,dyaw:0,dpitch:0,travel:0,stamp:-1,alive:0};
   let yaw=0,pitch=0,sy=0,sp=0,ey=0,ep=0,panX=0,panY=0;
   let target=night?1:0,skyFrom=target,flip=0,flipping=false;
@@ -27,6 +28,7 @@ function mountField(root,timeline) {
   function redraw(){
     if(!visible&&timeline.inView)lastTime=0;
     visible=timeline.inView;
+    if(!visible || paused)tilt?.setActive(false);
     forceDraw=true;request();
   }
   function skyLabels(){
@@ -106,6 +108,10 @@ function mountField(root,timeline) {
     state.time+=dt;
     const t=state.time;
     const held=pointer.drag!==null;
+    if(tilt){
+      tilt.setActive(timeline.position<.574);
+      tilt.step(dt,held);
+    }
     const hover=pointer.inside && pointer.alive>0;
     pointer.alive=Math.max(0,pointer.alive-dt);
     const strength=held?1.65:hover?.47+.54*Math.min(1,pointer.alive*2):0;
@@ -248,11 +254,12 @@ function mountField(root,timeline) {
     e.preventDefault();
   });
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){cancelAnimationFrame(frame);frame=0;resetPointer();}
+    if(document.hidden){cancelAnimationFrame(frame);frame=0;resetPointer();tilt?.setActive(false);}
     else{lastTime=0;redraw();}
   });
   if('ResizeObserver' in window)new ResizeObserver(screenSize).observe(canvas);
   window.addEventListener('resize',screenSize);
+  window.addEventListener('pagehide',()=>tilt?.setActive(false));
   window.addEventListener('pageshow',()=>{lastTime=0;screenSize();redraw();});
   canvas.addEventListener('field-restored',redraw);
   media.addEventListener?.('change',()=>setPaused(media.matches));
@@ -263,7 +270,7 @@ function mountField(root,timeline) {
     redraw,screenSize,pushWave,
     block(value) {
       blocked=value;resetPointer();
-      if(blocked){cancelAnimationFrame(frame);frame=0;}
+      if(blocked){cancelAnimationFrame(frame);frame=0;tilt?.setActive(false);}
       else {lastTime=0;redraw();}
     }
   };
