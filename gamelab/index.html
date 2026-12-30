@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-sky="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#03080a">
+  <title>GameLab · Artes Aliunde</title>
+  <meta name="description" content="Inside Kamil’s game workshop at Artes Aliunde. See Haul Us Home, Copper After Rain and an underground science fiction RTS in the making.">
+  <link rel="icon" href="../assets/media/aa.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles/base.css">
+  <link rel="stylesheet" href="../assets/styles/posters.css">
+  <link rel="stylesheet" href="../assets/styles/workshop.css">
+  <script defer src="../assets/js/catalogue.js"></script>
+  <script defer src="../assets/js/audio.js"></script>
+  <script defer src="../assets/js/workshop.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 28 24"><path d="M2 12h23M16 3l9 9-9 9"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C11.3 9.5 10 11.2 0 12c10 .9 11.3 2.4 12 12 .8-9.6 2-11 12-12-10-.8-11.2-2.5-12-12Z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M4.6 4.6l14.8 14.8M4.6 19.4 19.4 4.6"/></symbol>
+  </svg>
+  <a class="skip" href="#games">Skip to the games</a>
+  <header class="mast">
+    <a class="aa-brand" href="../">Artes Aliunde</a>
+    <nav class="major" aria-label="GameLab"><a href="#games">Games</a><a href="#workshop">The workshop</a><a href="#contact">Contact</a></nav>
+    <div class="preferences">
+      <div class="music-controls" data-ink>
+        <button class="sound" type="button" aria-label="Music · Aliunde (Almost Still)" title="Play Aliunde (Almost Still)" aria-pressed="false" data-awaiting>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sound-word">Music off</span>
+        </button>
+        <label class="volume">
+          <span class="sr">Music volume</span>
+          <input type="range" min="0" max="100" step="1" value="40" aria-valuetext="40%" aria-label="Music volume">
+          <output aria-hidden="true">40%</output>
+        </label>
+      </div>
+      <a class="text-link" href="../#projects">All projects <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button class="aa-sky" type="button" aria-label="Night mode" aria-pressed="true" aria-keyshortcuts="M" title="Day / Night (M)">
+        <svg class="aa-orb" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11.5" stroke="currentColor" stroke-width="1.25" fill="none"/><path d="M15 3.5a11.5 11.5 0 0 1 0 23Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="content">
+    <div class="intro">
+      <div>
+        <div class="section-word"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> The games workshop</div>
+        <h1>Game<em>Lab</em></h1>
+      </div>
+      <div class="summary">
+        <p>How big a ship can a tiny tug tow? What would it take to get the last tram home?</p>
+        <p>I’m Kamil. GameLab is where I turn questions like these into games with Astra, my AI collaborator.</p>
+      </div>
+    </div>
+    <section id="games" class="shelf" aria-label="Games in development">
+      <article><a href="haul-us-home/" class="work" data-game="haul-us-home">
+        <div class="art"><span class="poster"><img src="../assets/media/haul.webp" alt=""></span></div>
+        <div class="meta">Debut release <b>·</b> Coming soon</div>
+        <h2>Haul Us Home <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h2>
+        <p>Fill your hold with scrap. Build a tug big enough to bring a colony ship home.</p>
+      </a></article>
+      <article><a href="../#copper-after-rain" class="work" data-game="copper-after-rain">
+        <div class="art"><span class="poster"><img src="../assets/media/tram.webp" alt=""></span></div>
+        <div class="meta">Playable prototype</div>
+        <h2>Copper After Rain <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h2>
+        <p>Run a copper wire across a city of dark rooftops and bring the streets back to life.</p>
+      </a></article>
+      <article><a href="../#sci-fi-rts" class="work" data-game="sci-fi-rts">
+        <div class="art"><span class="poster"><img src="../assets/media/miners.webp" alt=""></span></div>
+        <div class="meta">Early prototype</div>
+        <h2>DK2-like Sci-Fi RTS <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h2>
+        <p>Dig below the surface and make a home for five people with minds of their own.</p>
+      </a></article>
+    </section>
+    <section id="workshop" class="notebook">
+      <div class="note">
+        <div class="section-word"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> From the workbench</div>
+        <h2>Why light up<br><em>a bakery?</em></h2>
+        <p>I can tell you a wire is fixed with a tick on a map. Or I can let you see a baker slide another tray into the oven.</p>
+        <p>That’s the kind of detail I look for when I play a build of <em>Copper After Rain</em>. I bring the design and the playtest notes. Astra helps me turn them into the next prototype. Then I play again.</p>
+        <a class="line-link" href="../#copper-after-rain">See the rest of the city <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="proof">
+        <button class="bakery" type="button" aria-label="Bakery lights" aria-pressed="false">
+          <span class="drawing" aria-hidden="true">
+            <svg viewBox="0 0 540 440" class="cable">
+              <g fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M-5 89Q218 287 318 58T580 66M-15 283Q223 371 333 182T600 193" opacity=".29"/>
+                <path class="copper" d="M-10 166Q139 248 240 158T559 80"/>
+                <path d="M0 400H540" stroke-dasharray="2 7" opacity=".6"/>
+                <circle cx="96" cy="201" r="6" fill="currentColor"/>
+                <circle cx="96" cy="201" r="15" opacity=".6"/>
+              </g>
+            </svg>
+            <img class="house" src="../assets/media/bakery.webp" alt="">
+            <img class="glow" src="../assets/media/bakery-light.webp" alt="">
+          </span>
+          <span class="toggle"><i></i><span>Switch the lights on</span></span>
+        </button>
+      </div>
+    </section>
+    <footer id="contact">
+      <a class="line-link" href="mailto:gamelab@artesaliunde.com">gamelab@artesaliunde.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="colophon"><span>© Artes Aliunde</span><a href="haul-us-home/">Haul Us Home <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="../#projects">All projects <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+    </footer>
+  </main>
+  <span class="sound-status sr" role="status"></span>
+</body>
+</html>

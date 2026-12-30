@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-sky="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#040a16">
+  <meta name="description" content="Pilot a tiny yellow salvage tug. Turn scrap into upgrades and bring a stranded colony ship home. A game by GameLab at Artes Aliunde.">
+  <title>Haul Us Home · GameLab</title>
+  <link rel="icon" href="../../assets/media/tug-link.webp">
+  <link rel="preload" href="../../assets/media/hu-logo.webp" as="image">
+  <link rel="stylesheet" href="../../assets/styles/base.css">
+  <link rel="stylesheet" href="../../assets/styles/haul.css">
+  <script defer src="../../assets/js/audio.js"></script>
+  <script defer src="../../assets/js/reel.js"></script>
+  <script defer src="../../assets/js/haul.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <!-- Website-only ornaments, drawn to match the orbit display. -->
+    <defs>
+      <linearGradient id="titanium" x1="0" x2=".28" y1="0" y2="1">
+        <stop stop-color="#f8f2de"/><stop offset=".18" stop-color="#fffcf4"/><stop offset=".47" stop-color="#abb4cb"/><stop offset=".75" stop-color="#65718c"/><stop offset="1" stop-color="#252d46"/>
+      </linearGradient>
+      <linearGradient id="copper" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#954432"/><stop offset=".1" stop-color="#f28838"/><stop offset=".25" stop-color="#ffe5ab"/><stop offset=".38" stop-color="#f99b4c"/><stop offset=".57" stop-color="#d75c1f"/><stop offset=".84" stop-color="#63232a"/><stop offset="1" stop-color="#e17d3f"/>
+      </linearGradient>
+      <radialGradient id="shell" cx=".35" cy=".2" r=".8">
+        <stop stop-color="#91a2bc"/><stop offset=".5" stop-color="#384766"/><stop offset=".85" stop-color="#11192f"/><stop offset="1" stop-color="#2a3451"/>
+      </radialGradient>
+      <radialGradient id="beacon" cx=".35" cy=".22" r=".73">
+        <stop stop-color="#fff5be"/><stop offset=".23" stop-color="#ffa258"/><stop offset=".46" stop-color="#ff4731"/><stop offset="1" stop-color="#a51533"/>
+      </radialGradient>
+      <path id="spike" d="M42 25V10L46 4H54L58 10V25Z" fill="url(#titanium)" stroke="#0a1125" stroke-width="2.5"/>
+      <g id="rib" stroke="#31182c" stroke-width="2.4">
+        <rect x="21" y="21" width="17" height="58" rx="8" fill="url(#copper)"/>
+        <path stroke="#fff4bc" d="M25 35H34"/>
+      </g>
+      <g id="engine">
+        <path fill="url(#titanium)" d="M25 1H62L73 10L63 21H25L15 18V4Z"/>
+        <path fill="#d77b3f" d="M33 1H40V21H33ZM46 1H49V21H46Z"/>
+        <path fill="#181e38" d="M18 5H30V17H18Z"/>
+        <path fill="#91f7ff" d="M19 6H23V16H19Z"/>
+        <path d="M1 12H18" stroke="#31dcd9" stroke-width="2" opacity=".8"/>
+      </g>
+    </defs>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 28 24"><path d="M2 12h23M16 3l9 9-9 9"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C11.3 9.5 10 11.2 0 12c10 .9 11.3 2.4 12 12 .8-9.6 2-11 12-12-10-.8-11.2-2.5-12-12Z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M4.6 4.6l14.8 14.8M4.6 19.4 19.4 4.6"/></symbol>
+  </svg>
+  <a class="skip" href="#gameplay">Skip to gameplay</a>
+  <header class="h-mast wrap">
+    <a class="lab" href="../"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> GameLab</a>
+    <nav aria-label="Haul Us Home"><a href="#gameplay">Gameplay</a><a href="#screenshots">Screenshots</a><a href="#ost">Soundtrack</a></nav>
+    <div class="music-controls" data-ink>
+        <button class="sound" type="button" aria-label="Music · Haul Us Home OST Sneak Peek" title="Play Haul Us Home · OST Sneak Peek (3:50)" aria-pressed="false" data-awaiting>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sound-word">Music off</span>
+        </button>
+        <label class="volume">
+          <span class="sr">Music volume</span>
+          <input type="range" min="0" max="100" step="1" value="20" aria-valuetext="20%" style="--level:20%" aria-label="Music volume">
+          <output aria-hidden="true">20%</output>
+        </label>
+      </div>
+  </header>
+  <main>
+    <section class="launch" aria-labelledby="title">
+      <div class="space" aria-hidden="true"><canvas id="stars"></canvas></div>
+      <div class="wrap mission">
+        <div class="marque">
+          <div class="hu-tag"><i></i> Coming soon to Steam</div>
+          <h1 id="title"><img class="wordmark" src="../../assets/media/hu-logo.webp" alt="Haul Us Home" width="1260" height="586"></h1>
+          <p>One little ship.<br><em>One hell of a haul.</em></p>
+        </div>
+        <button type="button" class="shipyard" aria-pressed="false" aria-label="Test the magnet" title="Test the magnet">
+          <span class="system" aria-hidden="true">
+            <svg class="orbit-map" viewBox="0 0 680 576" fill="none" stroke="currentColor">
+              <g transform="rotate(-23 377 274)">
+                <ellipse cx="377" cy="274" rx="361" ry="176" opacity=".27"/>
+                <ellipse cx="377" cy="274" rx="349" ry="166" opacity=".55" stroke-dasharray="2 6"/>
+                <ellipse cx="377" cy="274" rx="278" ry="103" opacity=".24" stroke-dasharray="110 51 9 6 8 4 100 59"/>
+                <circle cx="130" cy="157" r="3" fill="currentColor"/>
+                <circle cx="130" cy="157" r="10"/>
+                <circle cx="643" cy="166" r="2" fill="currentColor"/>
+              </g>
+              <path d="M470 330 Q414 53 130 102" opacity=".3" stroke-dasharray="1 9"/>
+            </svg>
+            <svg class="ark" viewBox="0 0 220 88" aria-hidden="true">
+              <g stroke="#071225" stroke-width="2.3" stroke-linejoin="round">
+                <path fill="url(#shell)" d="M33 27L92 14H157L201 32L211 48L164 67H48L21 48Z"/>
+                <use href="#engine" x="0" y="16"/><use href="#engine" x="-4" y="34"/><use href="#engine" x="0" y="52"/>
+                <path fill="url(#titanium)" d="M66 21L83 11H110L121 23H151L170 14H186L211 37V53L188 67H71L60 57Z"/>
+                <path fill="#485774" d="M65 45H208V56L186 68H73L60 56Z"/>
+                <path fill="url(#shell)" d="M125 25L132 9H141L148 25L162 34V56L143 67H119L109 55V35Z"/>
+                <path fill="#ef9346" d="M77 18L86 11V66H76V33ZM97 11H104V67H97ZM168 17H177V66H168Z"/>
+                <path fill="#16293f" d="M181 30H201L212 40H181Z"/>
+                <path d="M183 36H206M144 41H155M69 51H103M121 41H129M171 50H194" fill="none" stroke="#99fcf5" stroke-width="3" stroke-dasharray="6 3"/>
+                <path fill="url(#titanium)" d="M133 27L148 32L144 57H126L122 34Z"/>
+                <path d="M132 35H139L137 53H131Z" fill="#54e3f4" stroke="none"/>
+                <path d="M113 56H179L166 75H105L94 67Z" fill="#394460"/>
+                <path d="M113 62H162" stroke="#ffc17e" stroke-width="4" stroke-dasharray="9 3"/>
+              </g>
+            </svg>
+            <span class="sweep"><i></i><i></i><i></i></span>
+            <span class="hull"></span>
+            <span class="cargo antenna">
+              <svg viewBox="0 0 100 100">
+                <g transform="rotate(-16 50 50)">
+                  <use href="#spike"/><use href="#spike" transform="rotate(60 50 50)"/><use href="#spike" transform="rotate(120 50 50)"/><use href="#spike" transform="rotate(180 50 50)"/><use href="#spike" transform="rotate(240 50 50)"/><use href="#spike" transform="rotate(300 50 50)"/>
+                  <circle cx="50" cy="50" r="32" fill="url(#shell)" stroke="#0e162a" stroke-width="3"/>
+                  <circle cx="50" cy="50" r="27" stroke="#ff4933" stroke-dasharray="11 17.28" stroke-width="5" fill="none"/>
+                  <circle cx="46" cy="46" r="19" fill="url(#titanium)" stroke="#0e162a" stroke-width="2"/>
+                  <circle cx="46" cy="46" r="13" fill="url(#beacon)" stroke="#3b1221" stroke-width="3"/>
+                </g>
+              </svg>
+            </span>
+            <span class="cargo spark">
+              <svg viewBox="0 0 100 100">
+                <g transform="rotate(-21 50 50)" stroke="#081427" stroke-width="4">
+                  <rect x="25" y="15" width="50" height="73" rx="13" fill="url(#titanium)"/>
+                  <rect x="28" y="26" width="44" height="46" rx="6" fill="url(#shell)"/>
+                  <path d="M34 14V8H66V14" fill="#e2bb4d"/>
+                  <path d="M40 33V65M52 33V65M64 33V65" stroke="#baf454" stroke-width="5"/>
+                </g>
+              </svg>
+            </span>
+            <span class="cargo coil">
+              <svg viewBox="0 0 105 100">
+                <g transform="rotate(-18 52 50)">
+                  <path d="M71 38H98V62H71" stroke="#131a27" stroke-width="3" fill="url(#titanium)"/>
+                  <use href="#rib" x="50"/><use href="#rib" x="38"/><use href="#rib" x="26"/><use href="#rib" x="14"/><use href="#rib" x="2"/>
+                  <ellipse cx="22" cy="50" rx="16" ry="29" fill="url(#copper)" stroke="#361527" stroke-width="2.8"/>
+                  <ellipse cx="22" cy="50" rx="11" ry="21" fill="#251622" stroke="#ffb365" stroke-width="2"/>
+                  <path d="M16 33Q31 39 23 68" stroke="#844031" fill="none" stroke-width="4"/>
+                </g>
+              </svg>
+            </span>
+            <span class="cargo pipe">
+              <svg viewBox="0 0 100 100" stroke="#281e28" stroke-width="2.2">
+                <path fill="url(#copper)" d="M11 68V47A25 25 0 0 1 36 22H85V55H52Q44 55 44 64V70Z"/>
+                <path d="M19 63V49Q19 30 39 30H77" stroke="#ffe0a6" stroke-width="4" fill="none"/>
+                <rect x="8" y="59" width="39" height="13" rx="3" fill="url(#titanium)"/>
+                <rect x="48" y="19" width="11" height="39" rx="3" fill="url(#titanium)"/>
+                <ellipse cx="84" cy="38" rx="10" ry="18.3" fill="url(#copper)"/>
+                <ellipse cx="84" cy="38" rx="6" ry="12" fill="#261523"/>
+                <ellipse cx="27" cy="72" rx="19" ry="7" fill="#321824" stroke="#f19d5c" stroke-width="3"/>
+              </svg>
+            </span>
+            <span class="cargo plate">
+              <svg viewBox="0 0 100 100">
+                <path d="M8 36L25 16H89V65L75 83H8Z" fill="#353c51" stroke="#041022" stroke-width="4"/>
+                <path d="M8 36L25 16H89V56L75 72H8Z" fill="url(#titanium)" stroke="#0a1021" stroke-width="3"/>
+                <path fill="#dd742c" d="M16 27L25 17H81L72 28Z"/>
+                <path d="M30 43H68" stroke="#596171" stroke-width="4"/>
+                <circle cx="22" cy="59" r="5" fill="#162237"/><circle cx="75" cy="33" r="5" fill="#162237"/>
+              </svg>
+            </span>
+            <span class="cargo nut">
+              <svg viewBox="0 0 100 100">
+                <path fill="url(#shell)" stroke="#091125" stroke-width="4" d="M9 35H91V65L64 88H29L8 68Z"/>
+                <path d="M12 43V63L30 82V62ZM66 65L86 46V62L66 82Z" fill="url(#titanium)" opacity=".64"/>
+                <path fill="url(#titanium)" stroke="#061123" stroke-width="4" d="M8 35L33 13H70L92 32V48L66 69H30L8 51Z"/>
+                <ellipse cx="50" cy="41" rx="23" ry="17" fill="#111a2a" stroke="#ece1ce" stroke-width="3"/>
+                <path d="M31 48Q50 29 69 47" fill="none" stroke="#4d596f" stroke-width="5"/>
+              </svg>
+            </span>
+            <span class="signal"><i></i> <span>Test the magnet</span></span>
+          </span>
+        </button>
+        <div class="launch-links">
+          <a class="watch" href="#gameplay"><svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M5 3.2 17 10 5 16.8Z"/></svg> Watch gameplay <small>0:12</small></a>
+          <span>Windows <b>·</b> English</span>
+        </div>
+      </div>
+    </section>
+    <section id="gameplay" class="wrap zone plays">
+      <div class="scene-text">
+        <div class="hu-tag"><i></i> Gameplay</div>
+        <h2>Start with<br>a <em>magnet.</em></h2>
+        <p>Your tug can’t even lift a pipe. The people of Haven need you to tow the Ark, a stranded colony ship.</p>
+        <p>Steer through the scrapyard, pull in what you can and get back before the reactor runs down. Spend your haul on a stronger magnet or a longer flight.</p>
+      </div>
+      <figure class="rush">
+        <div class="film-picks" role="group" aria-label="Gameplay clips">
+          <button type="button" class="film-pick" data-name="Mine Redirected" aria-label="Play Mine Redirected" aria-pressed="true" aria-controls="mine-film">Mine redirected <small>0:12</small></button>
+          <button type="button" class="film-pick" data-name="Heavy Jaws" aria-label="Play Heavy Jaws" aria-pressed="false" aria-controls="lift-film">Heavy jaws <small>0:12</small></button>
+        </div>
+        <video id="mine-film" playsinline controls preload="none" width="1280" height="720" poster="../../assets/media/twelve.webp" aria-label="Mine Redirected, gameplay with sound" aria-describedby="mine-clip">
+          <source src="../../assets/media/mine-run.mp4" type="video/mp4">
+          <source src="../../assets/media/mine-run.webm" type="video/webm">
+          <a href="../../assets/media/mine-run.mp4">Watch Mine Redirected</a>
+        </video>
+        <video id="lift-film" hidden playsinline controls preload="none" width="1280" height="720" poster="../../assets/media/pipe-lift.webp" aria-label="Heavy Jaws, gameplay with sound" aria-describedby="lift-clip">
+          <source src="../../assets/media/first-lift.mp4" type="video/mp4">
+          <source src="../../assets/media/first-lift.webm" type="video/webm">
+          <a href="../../assets/media/first-lift.mp4">Watch Heavy Jaws</a>
+        </video>
+        <p class="clip-status" role="status"></p>
+        <figcaption aria-live="polite">
+          <span id="mine-clip">A mine is on your tail. Push it into a wreck, then race back for the parts.<span class="credit">Kael Percev · One Bad Bolt Away</span></span>
+          <span id="lift-clip" hidden>Too heavy on the first run? Upgrade your magnet and come back for that pipe.<span class="credit">Kael Percev · Rust Pays the Bills</span></span>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="screenshots" class="wrap zone frames" aria-labelledby="frames-title">
+      <div class="row-title">
+        <div><div class="hu-tag"><i></i> Screenshots</div>
+          <h2 id="frames-title">Out on <em>a run.</em></h2>
+        </div>
+        <div class="shuttle">
+          <button type="button" class="reverse" aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span class="frame-number">01 / 04</span>
+          <button type="button" class="forward" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="viewer">
+        <figure>
+          <button class="zoom" type="button" aria-label="Enlarge screenshot" aria-haspopup="dialog">
+            <img src="../../assets/media/home.webp" width="1280" height="720" alt="Haul Us Home main menu with the yellow tug docked at Haven" loading="lazy">
+            <span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          </button>
+          <figcaption class="frame-name" aria-live="polite">Ready for the next run.</figcaption>
+        </figure>
+        <div class="thumbs" role="group" aria-label="Choose a screenshot">
+          <button type="button" data-asset="home" data-caption="Ready for the next run." aria-pressed="true"><img src="../../assets/media/home.webp" alt="Haul Us Home main menu with the yellow tug docked at Haven" loading="lazy"><span>Haven</span></button>
+          <button type="button" data-asset="pipe-lift" data-caption="The pipe that got away on your first run." aria-pressed="false"><img src="../../assets/media/pipe-lift.webp" width="1280" height="720" alt="A magnetic beam pulls a copper pipe toward the yellow tug above the orbital scrapyard" loading="lazy"><span>First lift</span></button>
+          <button type="button" data-asset="mine-turn" data-caption="Turn a pursuing mine against the wreck." aria-pressed="false"><img src="../../assets/media/mine-turn.webp" width="1280" height="720" alt="A redirected mine streaks toward a derelict freighter" loading="lazy"><span>Redirect</span></button>
+          <button type="button" data-asset="cargo-run" data-caption="One wreck, a whole hold of salvage." aria-pressed="false"><img src="../../assets/media/cargo-run.webp" width="1280" height="720" alt="Several magnetic beams gather parts from the broken hull at once" loading="lazy"><span>Salvage</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="zone wrap music" id="ost">
+      <div class="cover">
+        <img src="../../assets/media/horizon.webp" alt="Cover art for the original game soundtrack by Kael Percev" width="1254" height="1254" loading="lazy">
+      </div>
+      <div class="scene-text">
+        <div class="hu-tag"><i></i> Original game soundtrack</div>
+        <h2>Rust pays<br> <em>the bills.</em></h2>
+        <p>Music by <a href="../../#kael-percev">Kael Percev <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></p>
+        <button type="button" aria-pressed="false" class="listen" data-track="rust" data-label="Play excerpt · 0:40">
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="play">Play excerpt · 0:40</span>
+        </button>
+        <p role="status" class="sound-status sr"></p>
+      </div>
+    </section>
+    <footer class="zone wrap h-footer">
+      <div><div class="hu-tag"><i></i> A game by GameLab</div>
+        <h2>Coming soon <em>to Steam.</em></h2>
+        <p>A free demo is planned alongside the full game on Windows.</p>
+      </div>
+      <a class="mail" href="mailto:gamelab@artesaliunde.com">gamelab@artesaliunde.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </footer>
+  </main>
+  <div class="wrap colophon">
+    <span>© Artes Aliunde</span>
+    <a href="../">Inside GameLab <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    <a href="../../#projects">All projects <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+  <dialog aria-label="Game screenshots">
+    <button class="close-shot" type="button" aria-label="Close enlarged image"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
+    <img alt="" class="enlarged">
+    <div class="shuttle">
+      <button type="button" class="reverse" aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span class="frame-name" aria-live="polite"></span>
+      <button type="button" class="forward" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

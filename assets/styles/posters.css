@@ -1,0 +1,36 @@
+/* One set of small prints for the rings, index and workshop. The type scales
+   with the physical print, including when a browser zooms the interface. */
+.poster{display:block;position:relative;overflow:hidden;container-type:inline-size;width:100%;aspect-ratio:1.745;background:#15191b;isolation:isolate;color:#fff4d8;line-height:1;font-family:var(--sans);user-select:none;pointer-events:none}
+.poster img{width:100%;height:100%;object-fit:cover}
+.poster.copper-after-rain::before,.poster.sci-fi-rts::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#03071196,transparent 58%)}
+.poster .copper-title{position:absolute;left:6.5%;top:24%;font:600 11cqw/.90 var(--serif);letter-spacing:-.05em;transform:rotate(-4deg);text-shadow:0 1cqw 2cqw #08090ac2;color:#f8dfba}
+.copper-title i{font-weight:500;display:inline-block;margin:.17em 0 0 .22em;font-size:9.6cqw;color:#ffcf95;letter-spacing:-.043em}
+.copper-drop{position:absolute;left:30%;top:68%;width:1.8cqw;aspect-ratio:1;border-radius:60% 0 60% 60%;background:#ffcb88;rotate:-45deg;box-shadow:0 0 3cqw #eeab59eb}
+.current .copper-drop{animation:drizzle 4.7s ease-in-out infinite}
+@keyframes drizzle{0%,43%{translate:0 0;scale:.76}70%{translate:0 0;scale:1}90%,100%{translate:0 14cqw;opacity:0}}
+.poster.sci-fi-rts::before{background:linear-gradient(90deg,#0a0c0ecc 0%,transparent 55%),linear-gradient(to top,#01050abb 0%,transparent 39%)}
+.poster .depth-scale{position:absolute;left:4.7%;bottom:11%;height:31%;width:1.4cqw;border-left:.3cqw solid #f4bc60;background:repeating-linear-gradient(#f4bc60 0 .23cqw,transparent .23cqw 1.58cqw)}
+.poster .mine-title{position:absolute;left:9%;bottom:11%;font-size:7.6cqw;letter-spacing:-.04em;text-transform:uppercase;text-shadow:0 1cqw 2cqw #0007}
+.mine-title small{display:block;color:#ffbf62;letter-spacing:.255em;font-size:4.4cqw;margin-bottom:1.2cqw}
+.poster.kael-percev{background:linear-gradient(125deg,#130e09,#865f3a 75%,#302013)}
+.poster .sleeve{width:57.35%;position:absolute;left:4%;box-shadow:2cqw 0 7cqw #0009}
+.disc{position:absolute;border-radius:50%;width:52%;top:4.6%;right:10%;aspect-ratio:1;display:grid;place-items:center;
+background:repeating-radial-gradient(#0003 0 .22cqw,#fff1 .27cqw .38cqw),conic-gradient(from 25deg,#0b0a09,#564c41 7%,#181612 13%,#0a0a09 35%,#2d2926 41%,#0c0a08 49%,#594e42 57%,#181511 64%,#080706 83%,#2b2826 95%,#0b0a09);
+box-shadow:inset 0 0 0 .55cqw #111,inset 0 0 0 .85cqw #333,0 .5cqw 3cqw #080500aa;transition:translate 1.25s cubic-bezier(.15,.83,.3,1)}
+.disc i{display:block;border-radius:50%;width:33%;aspect-ratio:1;background:radial-gradient(circle,#0c0b09 6%,#ad6941 7%,#efbc7c 25%,#9f5d30 27%,#eac88b 30%,#cd8c52 65%,#120c09 66%);box-shadow:0 0 0 1.4cqw #0d0b08}
+.disc i::after{content:'KP';font:600 3.5cqw/1 var(--serif);position:absolute;top:37%;left:50%;color:#492e14;translate:-50% 0}
+:is(.current,.index-item:hover) .disc{translate:13% 0}
+.current .disc{animation:record 12s linear infinite}
+@keyframes record{to{rotate:1turn}}
+.poster.extraneum{background:radial-gradient(ellipse at 42% 52%,#0a2223,#03090b 53%,#020404)}
+.extraneum .desk{position:absolute;right:0;top:0;height:100%;aspect-ratio:1;mask-image:linear-gradient(90deg,transparent,#000a 12%,#000 24%)}
+.extraneum .desk .tee{position:absolute;max-width:none;inset:-9.8% auto auto -8.7%;width:117.4%;height:auto;filter:drop-shadow(.3cqw .55cqw .6cqw #0009)}
+.extraneum .signature{position:absolute;left:1.75%;top:50%;width:44%;height:auto;transform:translateY(-50%);mix-blend-mode:screen}
+.poster.motoskan{background-color:#071e26;background-image:linear-gradient(#2074782e .26cqw,transparent .26cqw),linear-gradient(90deg,#2074782e .26cqw,transparent .26cqw),radial-gradient(ellipse at 60% 75%,#0e454f,#061d25 75%);background-size:5.72cqw 5.72cqw,5.72cqw 5.72cqw,100% 100%}
+.poster .car{position:absolute;left:6%;width:88%;height:auto;bottom:9%}
+.motor-title{position:absolute;left:7.3%;top:12%;color:#f4fffe;font-size:10cqw;letter-spacing:-.045em}
+.motor-title span{color:#4ef2d8}
+.poster .ms-brand{position:absolute;top:-.4%;right:5.5%;width:17%;height:auto}
+.scan{position:absolute;width:.25cqw;height:62%;bottom:4%;left:26%;background:#bdfff7;box-shadow:0 0 1cqw #11ffd8,0 0 3cqw .4cqw #11ffd84f}
+.current .scan,.slide-frame .scan{animation:inspect 4.1s cubic-bezier(.43,.11,.47,.86) alternate infinite}
+@keyframes inspect{from{left:10%}to{left:90%}}
