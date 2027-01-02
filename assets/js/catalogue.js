@@ -69,7 +69,7 @@ function artwork(p,base=''){
   let art='';
   switch(p.id){
     case 'haul-us-home':
-      art=img('haul');
+      art=img('hu-logo');
       break;
     case 'copper-after-rain':
       art=img('tram')+'<span class="copper-title">Copper<br><i>After Rain</i></span><i class="copper-drop"></i>';

@@ -2,6 +2,23 @@
    with the physical print, including when a browser zooms the interface. */
 .poster{display:block;position:relative;overflow:hidden;container-type:inline-size;width:100%;aspect-ratio:1.745;background:#15191b;isolation:isolate;color:#fff4d8;line-height:1;font-family:var(--sans);user-select:none;pointer-events:none}
 .poster img{width:100%;height:100%;object-fit:cover}
+/* Same transparent wordmark as on the game's launch screen. Frame only
+   the tug and its cargo from the print, with open sky behind the title. */
+.poster.haul-us-home{--art:url(../media/haul.webp);background:#040d21}
+.poster.haul-us-home::before,.poster.haul-us-home::after{content:'';position:absolute;inset:0}
+.poster.haul-us-home::before{
+  width:57%;height:60%;transform:rotate(180deg);
+  background:linear-gradient(#040c1bde,#050f2125 24%),var(--art) right bottom / 400% auto no-repeat
+}
+.poster.haul-us-home::after{
+  background:var(--art) center / 100% 100% no-repeat;
+  clip-path:polygon(56.1% 0,100% 0,100% 100%,0 100%,0 56.7%,48.6% 56.7%);
+  mask-image:linear-gradient(103deg,transparent 49.6%,black 50.8%),linear-gradient(transparent 56.7%,black 59.2%)
+}
+.poster.haul-us-home img{
+  position:absolute;z-index:1;left:.2%;top:7%;width:53.4%;height:auto;rotate:-2.3deg;
+  filter:drop-shadow(0 .75cqw .15cqw #01061388)
+}
 .poster.copper-after-rain::before,.poster.sci-fi-rts::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#03071196,transparent 58%)}
 .poster .copper-title{position:absolute;left:6.5%;top:24%;font:600 11cqw/.90 var(--serif);letter-spacing:-.05em;transform:rotate(-4deg);text-shadow:0 1cqw 2cqw #08090ac2;color:#f8dfba}
 .copper-title i{font-weight:500;display:inline-block;margin:.17em 0 0 .22em;font-size:9.6cqw;color:#ffcf95;letter-spacing:-.043em}
